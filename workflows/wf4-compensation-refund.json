@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:50:36.151Z",
+  "updatedAt": "2026-12-09T09:06:19.358Z",
   "createdAt": "2026-12-08T03:20:13.700Z",
   "id": "CH146nGaBMzJ5vvO",
   "name": "H8Mart - WF4 Compensation & Refund",
@@ -25,7 +25,7 @@
       "webhookId": "520b81e5-6a31-4fb5-8304-3aaa0423f575",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "GANTI-ID-WEBHOOK-AUTH",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart Webhook Auth"
         }
       }
@@ -61,7 +61,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-OPS",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Ops"
         }
       }
@@ -130,7 +130,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-OPS",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Ops"
         }
       }
@@ -203,7 +203,7 @@
     },
     {
       "parameters": {
-        "chatId": "ISI_CHAT_ID_FINANCE",
+        "chatId": "ISI_CHAT_ID_TELEGRAM",
         "text": "={{ \n  'Refund ' + $json.order_id +\n  ' Rp' + $json.amount +\n  '\\nBuka di browser laptop (khusus Finance):' +\n  '\\nApprove: ' + $execution.resumeUrl +\n  ($execution.resumeUrl.includes('?') ? '&' : '?') +\n  'keputusan=approve' +\n  '\\nDecline: ' + $execution.resumeUrl +\n  ($execution.resumeUrl.includes('?') ? '&' : '?') +\n  'keputusan=decline'\n}}",
         "additionalFields": {
           "appendAttribution": false,
@@ -221,7 +221,7 @@
       "webhookId": "9422d96b-fae6-44d5-9b17-1e18e34e74bc",
       "credentials": {
         "telegramApi": {
-          "id": "GANTI-ID-TELEGRAM",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart Telegram Bot"
         }
       }
@@ -272,7 +272,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-OPS",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Ops"
         }
       }
@@ -345,7 +345,7 @@
       "waitBetweenTries": 1000,
       "credentials": {
         "httpHeaderAuth": {
-          "id": "GANTI-ID-MOCK-API",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart Mock API"
         }
       },
@@ -382,7 +382,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-OPS",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Ops"
         }
       }
@@ -410,7 +410,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "GANTI-ID-MOCK-API",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart Mock API"
         }
       },
@@ -447,7 +447,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-OPS",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Ops"
         }
       }
@@ -756,17 +756,19 @@
     "saveDataSuccessExecution": "all",
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false,
-    "timezone": "Asia/Jakarta"
+    "timezone": "Asia/Jakarta",
+    "saveManualExecutions": true
   },
+  "meta": null,
   "nodeGroups": [],
-  "versionId": "c11a6ba4-3601-4a53-a9f0-35664729a9b0",
-  "activeVersionId": "c11a6ba4-3601-4a53-a9f0-35664729a9b0",
-  "versionCounter": 32,
+  "versionId": "200b8321-6db6-4c04-a038-541b0e864efc",
+  "activeVersionId": "200b8321-6db6-4c04-a038-541b0e864efc",
+  "versionCounter": 34,
   "triggerCount": 1,
   "sourceWorkflowId": null,
   "tags": [],
   "versionMetadata": {
-    "name": "Version c11a6ba4",
-    "description": ""
+    "name": "H8Mart - WF4 Compensation & Refund",
+    "description": null
   }
 }

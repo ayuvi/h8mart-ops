@@ -23,7 +23,7 @@
       "webhookId": "c2bc4de9-b506-4908-a78f-b60bdd447cb2",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "GANTI-ID-WEBHOOK-AUTH",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart Webhook Auth"
         }
       }
@@ -48,7 +48,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-READER",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Reader"
         }
       }
@@ -73,7 +73,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-READER",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Reader"
         }
       }
@@ -98,7 +98,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-READER",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Reader"
         }
       }
@@ -164,15 +164,16 @@
     "availableInMCP": false,
     "timezone": "Asia/Jakarta"
   },
+  "meta": null,
   "nodeGroups": [],
-  "versionId": "7b37acdc-f18f-4583-a0d8-1afcb85e0a42",
-  "activeVersionId": "7b37acdc-f18f-4583-a0d8-1afcb85e0a42",
+  "versionId": "6fd8ff2b-e316-4519-b35c-b43bc14aa846",
+  "activeVersionId": "6fd8ff2b-e316-4519-b35c-b43bc14aa846",
   "versionCounter": 9,
   "triggerCount": 1,
   "sourceWorkflowId": null,
   "tags": [],
   "versionMetadata": {
-    "name": "Version 7b37acdc",
+    "name": "H8Mart - WF2 Merchant Data Tools",
     "description": ""
   }
 }

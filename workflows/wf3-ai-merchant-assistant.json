@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:50:48.881Z",
+  "updatedAt": "2026-12-09T09:00:13.895Z",
   "createdAt": "2026-12-07T13:54:27.310Z",
   "id": "q2BA9nJzJvt5sDrD",
   "name": "H8Mart - WF3 AI Merchant Assistant",
@@ -26,7 +26,7 @@
       "webhookId": "91ed79ce-6eaf-42ce-ba92-09ea0dceb202",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "GANTI-ID-WEBHOOK-AUTH",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart Webhook Auth"
         }
       }
@@ -111,7 +111,7 @@
       "alwaysOutputData": true,
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-READER",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Reader"
         }
       }
@@ -204,7 +204,7 @@
       ],
       "credentials": {
         "openAiApi": {
-          "id": "GANTI-ID-OPENAI",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart OpenAI"
         }
       }
@@ -227,7 +227,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "GANTI-ID-WEBHOOK-AUTH",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart Webhook Auth"
         }
       }
@@ -340,14 +340,14 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "GANTI-ID-PG-OPS",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart PG Ops"
         }
       }
     },
     {
       "parameters": {
-        "chatId": "ISI_CHAT_ID_CS",
+        "chatId": "ISI_CHAT_ID_TELEGRAM",
         "text": "={{ ['[ESKALASI CS] H8Mart','Tiket #'+$json.ticket_id,'Merchant: '+$json.merchant_id,'Pertanyaan: '+$json.question,'Alasan: '+$json.reason].join('\\n').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }}",
         "additionalFields": {
           "appendAttribution": false,
@@ -365,7 +365,7 @@
       "webhookId": "10bda61c-7468-4408-ba01-a107141b3c01",
       "credentials": {
         "telegramApi": {
-          "id": "GANTI-ID-TELEGRAM",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart Telegram Bot"
         }
       },
@@ -640,15 +640,16 @@
     "availableInMCP": false,
     "timezone": "Asia/Jakarta"
   },
+  "meta": null,
   "nodeGroups": [],
-  "versionId": "b3a75761-80aa-4ffa-8ef7-16e6f23c5a9a",
-  "activeVersionId": "b3a75761-80aa-4ffa-8ef7-16e6f23c5a9a",
-  "versionCounter": 27,
+  "versionId": "24e80567-d0aa-48f5-a2ce-699e4694fd34",
+  "activeVersionId": "24e80567-d0aa-48f5-a2ce-699e4694fd34",
+  "versionCounter": 28,
   "triggerCount": 1,
   "sourceWorkflowId": null,
   "tags": [],
   "versionMetadata": {
-    "name": "Version b3a75761",
-    "description": ""
+    "name": "H8Mart - WF3 AI Merchant Assistant",
+    "description": null
   }
 }

@@ -10,3 +10,6 @@ postgres_data/
 .DS_Store
 *.pem
 *.key
+
+# SSH private keys
+*.pem

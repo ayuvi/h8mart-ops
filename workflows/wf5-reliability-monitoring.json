@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:49:56.137Z",
+  "updatedAt": "2026-12-09T08:39:41.147Z",
   "createdAt": "2026-12-06T21:59:59.357Z",
   "id": "Mi0xawUQMpQiByVY",
   "name": "H8Mart - WF5 Reliability & Monitoring",
@@ -33,7 +33,7 @@
     },
     {
       "parameters": {
-        "chatId": "ISI_CHAT_ID_OPS",
+        "chatId": "ISI_CHAT_ID_TELEGRAM",
         "text": "={{ $json.message }}",
         "additionalFields": {
           "appendAttribution": false,
@@ -51,7 +51,7 @@
       "webhookId": "b0e85a30-5f57-4c39-88a2-27d84645c178",
       "credentials": {
         "telegramApi": {
-          "id": "GANTI-ID-TELEGRAM",
+          "id": "ISI_CREDENTIAL_ID",
           "name": "H8Mart Telegram Bot"
         }
       }
@@ -104,15 +104,16 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
+  "meta": null,
   "nodeGroups": [],
-  "versionId": "6692d119-bcdc-4d42-bb48-e2b548ac7413",
-  "activeVersionId": "6692d119-bcdc-4d42-bb48-e2b548ac7413",
-  "versionCounter": 7,
+  "versionId": "11321d8f-945e-4189-8aa0-f60dca7aeb0b",
+  "activeVersionId": "11321d8f-945e-4189-8aa0-f60dca7aeb0b",
+  "versionCounter": 8,
   "triggerCount": 0,
   "sourceWorkflowId": null,
   "tags": [],
   "versionMetadata": {
-    "name": "Version 6692d119",
-    "description": ""
+    "name": "H8Mart - WF5 Reliability & Monitoring",
+    "description": null
   }
 }

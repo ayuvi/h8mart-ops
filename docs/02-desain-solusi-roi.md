@@ -1,68 +1,60 @@
-# 02 · Desain Solusi + Solution Fit + ROI · H8Mart Quick-Commerce Ops
-
-**Nama:**
-**Workflow yang dibangun:** WF1 Stock Sync, Order Intake & Digest, WF2 Merchant Data Tools, WF3 Asisten AI Merchant, WF4 Kompensasi & Refund, WF5 Reliability & Monitoring
-
-> Template dokumen Milestone (maksimal W3D3 23.59). Isi langsung berkas ini.
-> Tulis alasan, bukan hanya jawaban. Angka harus punya rumus dan asumsi yang bisa ditelusuri.
-
+# 02 · Desain Solusi + Solution Fit + ROI
+**Nama:** Muhammad Ayuvi Laksana Putra
 ## 1. Arsitektur 5 Workflow
-
-> Perbaiki diagram di bawah menjadi rancangan kalian (nama workflow, trigger, sistem eksternal, DB). Mermaid dirender GitHub.
-
 ```mermaid
----
-config:
-  look: classic
-  flowchart:
-    subGraphTitleMargin:
-      top: 12
-      bottom: 12
----
 flowchart LR
-    S([Schedule ISI]) --> WF1[WF1 ISI]
-    H([Webhook ISI]) --> WF1
-    WF1 -->|ISI| WF2[WF2 ISI]
-    WF3[WF3 ISI] -->|ISI| WF2
-    EVT([Event ISI]) --> WF4[WF4 ISI]
-    WF2 --- DB[(PostgreSQL)]
-    WF1 -. gagal .-> WF5[WF5 ISI]
-    linkStyle default stroke-width:3px
-    classDef navy fill:#1C4587,stroke:#1C4587,color:#FFFFFF
-    classDef orange fill:#F06634,stroke:#F06634,color:#FFFFFF
-    classDef opt fill:none,stroke:#F06634,stroke-width:3px,stroke-dasharray:6 4
-    class S,H,EVT orange
-    class WF1,WF2,WF3,WF4,WF5,DB navy
+ S[Schedule] --> W1[WF1 Stock Sync Order Intake Digest]
+ H[Webhook order.created] --> W1
+ T[Telegram] --> G[WF3 Telegram Gateway]
+ G --> W3[WF3 AI Merchant Assistant]
+ Q[Webhook merchant-assistant] --> W3
+ W3 -->|MCP Client Tool| W2[WF2 Merchant Data Tools]
+ W3 --> L[OpenAI]
+ W2 --> DB[(PostgreSQL)]
+ W1 --> DB
+ G --> DB
+ E[Webhook compensation-refund] --> W4[WF4 Compensation Refund]
+ W4 --> DB
+ W1 --> M[Mock API]
+ W4 --> M
+ W1 --> K[Uptime Kuma]
+ W4 --> F[Telegram Finance + Wait]
+ W3 --> C[Telegram CS]
+ W1 --> O[Telegram Ops]
+ W1 -. error .-> W5[WF5 Reliability Monitoring]
+ W2 -. error .-> W5
+ W3 -. error .-> W5
+ W4 -. error .-> W5
+ W5 --> O
 ```
+## 2. Keputusan Pendekatan
+| Kode | Pertanyaan | Jenis data | Pendekatan | Alasan |
+|---|---|---|---|---|
+| D1 | Stok cukup? | Qty dan SKU | Rule-based SQL | Tidak boleh menebak stok |
+| D2 | Cancel rate/SLA melewati ambang? | KPI numerik | Rule-based | Perhitungan konsisten; ambang perlu dikonfirmasi |
+| D3 | Voucher/refund dan approval? | Status, menit, nominal | Rule-based + manusia | Kontrol pembayaran |
+| D4 | Mengapa order batal? | Agregat dan bahasa natural | AI + MCP | Interpretasi data terstruktur |
+| D5 | Jawaban layak? | Merchant ID, output | Rule-based guardrail + CS | Batasi akses dan eskalasi |
+## 3. Estimasi ROI (simulasi, bukan realisasi)
+| Komponen | Rumus/asumsi | Angka |
+|---|---|---|
+| Ops digest | 30 menit manual - 5 menit review, 30 hari | 12,5 jam/bulan |
+| CS | 300 pertanyaan × 8 menit × 70% terjawab | 28 jam |
+| Finance/Ops | 100 kasus × 5 menit hemat | 8,33 jam |
+| Volume | Asumsi, bukan volume aktual | 300 pertanyaan, 100 kompensasi/refund |
+| Tarif tenaga | Asumsi | Rp50.000/jam |
+| Penghematan | 48,83 jam × Rp50.000 | Rp2.441.667/bulan |
+| LLM | Skenario GPT-5.4 mini, 300 × (3.000 input × $1,50 + 500 output × $9)/1 juta | $2,70/bulan; model dan token aktual belum diverifikasi |
+| Platform | P = TCO self-hosted bulanan (dokumen 03) | P |
+| Net benefit | Rp2.441.667 - P - (2,70 × kurs USD) | Bergantung biaya aktual |
+| Payback | Biaya implementasi asumsi Rp2 juta / net benefit positif | Belum final |
 
-## 2. Keputusan Pendekatan per Titik Keputusan (rule-based vs AI-driven)
-
-| Kode | Pertanyaan yang diputuskan | Jenis data | Pendekatan (rule-based / AI / manusia) | Alasan |
-| --- | --- | --- | --- | --- |
-| D1 | Apakah stok cukup untuk order ini? | | | |
-| D2 | Apakah cancel rate atau SLA hari ini melewati ambang? | | | |
-| D3 | Berapa voucher atau apakah refund butuh approval? | | | |
-| D4 | Mengapa order merchant banyak batal? (pertanyaan merchant) | | | |
-| D5 | Apakah jawaban AI layak dikirim ke merchant (guardrail)? | | | |
-
-## 3. Estimasi ROI
-
-| Komponen | Rumus / asumsi | Angka |
-| --- | --- | --- |
-| Waktu manual per hari untuk menyusun laporan Ops | | |
-| Waktu CS per pertanyaan merchant (menarik data manual) | | |
-| Waktu finance/Ops per refund atau voucher manual | | |
-| Jumlah kasus per bulan (dasar dari data seed atau asumsi eksplisit) | | |
-| Biaya tenaga per jam (asumsi) | | |
-| Penghematan per bulan | | |
-| Biaya LLM per bulan (estimasi token × harga model di halaman resmi penyedia; cantumkan sumber harga. Nilai penuh: token dari eksekusi kalian sendiri) | | |
-| Biaya platform per bulan (rujuk dokumen 03) | | |
-| **Net benefit per bulan** dan **payback** | | |
-
-Risiko ROI (minimal dua) dan skenario terburuk:
-
+Sumber tarif LLM pembanding: https://developers.openai.com/api/docs/pricing (diakses 9 Des 2026). Tidak mengklaim GPT-5.4 mini sebagai model yang dipakai. Risiko: tingkat jawaban benar turun dan volume rendah; jika manfaat hanya 25%, penghematan bruto Rp610.417/bulan, sebelum biaya platform dan LLM. Bila biaya melebihi manfaat, payback tidak tercapai.
 ## 4. Batas Automasi & Risiko
-
-| Risiko | Dampak | Mitigasi di rancangan |
-| --- | --- | --- |
-| | | |
+| Risiko | Dampak | Mitigasi |
+|---|---|---|
+| Data lintas merchant | Kebocoran | Allowlist chat, guardrail, CS |
+| Hallucination | Jawaban salah | MCP, structured output, fallback |
+| Payment gagal | Refund tertunda | Retry, idempotency key, dead-letter |
+| Stok tidak segar | Order salah | Schedule, heartbeat, watchdog |
+| Approval URL bocor | Keputusan tanpa otorisasi | Akses terbatas; signature tidak dipublikasi; identitas approver belum tervalidasi secara kuat |
